@@ -296,6 +296,17 @@ hermes skills tap add anchorbrowser/anchorbrowser-plugin
 hermes skills install anchorbrowser/anchorbrowser-plugin/anchorbrowser
 ```
 
+### 🐳 Docker Sandboxes
+
+If your agent runs in a [Docker Sandbox](https://docs.docker.com/ai/sandboxes/), add the kit in [`sbx-kit/anchorbrowser`](sbx-kit/anchorbrowser). It registers Anchor's three hosted MCP servers with Claude Code and Codex, bundles the skills, and keeps the API key on the host: the sandbox proxy adds it to requests, so the agent never sees it.
+
+```console
+sbx secret set anchorbrowser
+sbx run claude --kit ./sbx-kit/anchorbrowser
+```
+
+Run `anchorbrowser-smoke` inside the sandbox to check the setup. The GitHub install form and the known limits are in the [kit README](sbx-kit/anchorbrowser/README.md).
+
 ## Try it
 
 Once the plugin is installed, just ask:
@@ -329,6 +340,7 @@ Install the `anchorbrowser` package from npm when using the TypeScript SDK.
 | `hermes-mcp/` | Hermes Agent MCP package (Anchor's hosted MCP servers) |
 | `gemini-extension.json` | Gemini CLI extension (`GEMINI.md` context file) |
 | `package.json` + `cordis.patch.yml` | DeepSeek Harness bundle (`dsh-anchorbrowser`) |
+| `sbx-kit/anchorbrowser/` | Docker Sandboxes kit (hosted MCP servers, skills, proxy-managed key) |
 
 See [`docs/add-a-plugin.md`](docs/add-a-plugin.md) for the full repo layout and how to update the plugin.
 
