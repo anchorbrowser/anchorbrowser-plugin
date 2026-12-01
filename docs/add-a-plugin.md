@@ -4,7 +4,9 @@ This repo is a **static, single-plugin catalog** — repo root **is** the plugin
 
 If Anchor Browser ever needs a second distinct plugin, it belongs in its own dedicated repo — not nested inside this one. A nested `plugins/<name>/` layout breaks third-party tools (e.g. Hermes Agent's skill "tap") that scan for `skills/` at repo root by convention.
 
-`hermes-mcp/` is the one exception, and it is not a second product. Hermes loads MCP servers only from a portable `plugin.json` package, and a folder that has a native `plugin.yaml` (the repo root) is never read as one. The package installs with `hermes plugins install "anchorbrowser/anchorbrowser-plugin#hermes-mcp"`. Root `skills/` is unchanged.
+`hermes-mcp/` is one exception, and it is not a second product. Hermes loads MCP servers only from a portable `plugin.json` package, and a folder that has a native `plugin.yaml` (the repo root) is never read as one. The package installs with `hermes plugins install "anchorbrowser/anchorbrowser-plugin#hermes-mcp"`. Root `skills/` is unchanged.
+
+`sbx-kit/anchorbrowser/` is the other exception, and it is not a second plugin either. It is this plugin packaged for [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/): a kit descriptor, a small image recipe, a smoke test and copies of the two skills. A kit's build context is its own directory, so it cannot sit at the repo root beside the other manifests, and it cannot read `skills/` from there. The copies are named `anchorbrowser.md` and `anchorbrowser-mcp.md` rather than `SKILL.md`, so a tool that scans the repo for skills still finds each one once. See the [kit README](../sbx-kit/anchorbrowser/README.md).
 
 ## Names
 
@@ -28,6 +30,7 @@ On Claude Code, Cursor, Codex and Grok the plugin and its marketplace are named 
 ├── provider.py                          # Anchor BrowserProvider (CDP session lifecycle)
 ├── agent_access.py                      # hermes anchorbrowser {setup,challenge,submit}
 ├── hermes-mcp/                          # Hermes portable package: plugin.json + mcp.json + its own skill
+├── sbx-kit/anchorbrowser/               # Docker Sandboxes kit: descriptor, image recipe, skill copies, smoke test
 ├── tests/hermes/                        # provider unit tests and a live check (run with the Hermes interpreter)
 ├── docs/hermes.md                       # Hermes settings and disclosure
 ├── gemini-extension.json                # Gemini CLI extension
@@ -42,6 +45,8 @@ On Claude Code, Cursor, Codex and Grok the plugin and its marketplace are named 
     ├── validate-template.mjs            # run by CI and locally, see "Validate" below
     ├── gemini-sync.mjs                  # shared logic: derive GEMINI.md's expected content from SKILL.md
     ├── sync-gemini.mjs                  # regenerates GEMINI.md; --check fails without writing
+    ├── sbx-kit-sync.mjs                 # shared logic: the Docker Sandboxes kit's skill copies and version
+    ├── sync-sbx-kit.mjs                 # refreshes sbx-kit/anchorbrowser; --check fails without writing
     ├── version-sync.mjs                 # shared logic: reads the version every manifest must match
     └── sync-version.mjs                 # propagates plugin.json's version to the others; --check fails without writing
 ```
@@ -53,6 +58,7 @@ Every per-format `plugin.json`'s `"skills"` and `"logo"` fields are relative to 
 - `skills/anchorbrowser/SKILL.md` — YAML frontmatter must include `name` and `description`, plus instructions for using the [`anchorbrowser`](https://github.com/anchorbrowser/AnchorBrowser-SDK-Typescript) TypeScript SDK. Edit the skill here (there is no CLI skill to copy).
 - `GEMINI.md` — Gemini's extension format has no way to reference an external skill file, so it carries the same instructions as `SKILL.md`'s body, verbatim. After editing `skills/anchorbrowser/SKILL.md`, run `node scripts/sync-gemini.mjs` to regenerate `GEMINI.md`. CI fails if the two drift out of sync.
 - DeepSeek Harness reads the same `SKILL.md` at runtime via `dsh-plugin.js`. No extra sync step.
+- `sbx-kit/anchorbrowser/skills/` — the Docker Sandboxes kit carries copies of `skills/anchorbrowser/SKILL.md` and `hermes-mcp/skills/anchorbrowser-mcp/SKILL.md`. After editing either one, run `node scripts/sync-sbx-kit.mjs`. CI fails if a copy drifts out of sync.
 - `assets/logo.svg` — the marketplace display logo.
 
 ## Bumping the version
@@ -63,7 +69,10 @@ To cut a release, bump `plugin.json`'s `version` and run:
 
 ```bash
 node scripts/sync-version.mjs
+node scripts/sync-sbx-kit.mjs
 ```
+
+The second command sets the `version` in `sbx-kit/anchorbrowser/anchorbrowser.yaml`, which is YAML and so outside what `sync-version.mjs` rewrites.
 
 CI fails if any of them drift out of sync. Once that PR merges to `main`, a second CI job (`tag-release`, in `.github/workflows/validate.yml`) detects the version change and pushes the matching `vX.Y.Z` tag automatically — no one runs `git tag` by hand. That tag push is what triggers `release.yml` to actually validate, package, and publish the release. If `plugin.json`'s version didn't change on a given push to `main`, or a tag for that version already exists, `tag-release` is a no-op.
 
@@ -84,3 +93,4 @@ Fix all reported errors before committing. This also runs in CI on every pull re
 - A marketplace `source`/`path` pointing at anything other than `"."` — this repo has no nested plugin folder anymore.
 - Editing `skills/anchorbrowser/SKILL.md` without running `node scripts/sync-gemini.mjs` afterward — CI fails if `GEMINI.md` drifts out of sync.
 - Bumping `plugin.json`'s `version` without running `node scripts/sync-version.mjs` afterward — CI fails if the other manifests drift out of sync.
+- Editing a skill or bumping the version without running `node scripts/sync-sbx-kit.mjs` afterward — CI fails if the Docker Sandboxes kit drifts out of sync.
