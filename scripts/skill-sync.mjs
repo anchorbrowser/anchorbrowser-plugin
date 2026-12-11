@@ -35,10 +35,6 @@ export async function readSkillLock(repoRoot) {
   return lock;
 }
 
-export function rawSkillUrl(lock, relativePath) {
-  return `https://raw.githubusercontent.com/${lock.repo}/${lock.commit}/${lock.path}/${relativePath}`;
-}
-
 async function readTree(dir) {
   const files = new Map();
   async function walk(current) {
