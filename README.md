@@ -5,123 +5,111 @@
 <h1 align="center">Anchor Browser Plugin</h1>
 
 <p align="center">
-  <strong>Cloud browser for AI agents</strong> — one plugin, seven agents.<br />
-  Navigate, extract, fill forms, and screenshot real pages with the
-  <a href="https://github.com/anchorbrowser/AnchorBrowser-SDK-Typescript">TypeScript SDK</a>.
+  <b>Cloud browsers for AI agents, in the agent you already use.</b><br />
+  One plugin teaches eight agents to run web tasks, get past bot walls, and work inside logged-in sites with <a href="https://anchorbrowser.io">Anchor Browser</a>.
 </p>
 
 <p align="center">
-  <a href="#claude-code"><img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude Code" /></a>
-  <a href="#cursor"><img src="https://img.shields.io/badge/Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Cursor" /></a>
-  <a href="#codex"><img src="https://img.shields.io/badge/Codex-10A37F?style=for-the-badge" alt="Codex" /></a>
-  <a href="#grok"><img src="https://img.shields.io/badge/Grok-111111?style=for-the-badge&logo=x&logoColor=white" alt="Grok" /></a>
-  <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini_CLI-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini CLI" /></a>
-  <a href="#deepseek-harness"><img src="https://img.shields.io/badge/DeepSeek-4D6BFE?style=for-the-badge&logo=deepseek&logoColor=white" alt="DeepSeek" /></a>
-  <a href="#hermes-agent"><img src="https://img.shields.io/badge/Hermes-5B4BDB?style=for-the-badge&logoColor=white" alt="Hermes" /></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-111111?style=flat-square" alt="version 0.1.0" />
-  <img src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square" alt="MIT" />
-  <a href="https://www.npmjs.com/package/anchorbrowser"><img src="https://img.shields.io/badge/sdk-anchorbrowser-black?style=flat-square" alt="npm anchorbrowser" /></a>
-  <a href="https://anchorbrowser.io"><img src="https://img.shields.io/badge/anchorbrowser.io-000000?style=flat-square" alt="anchorbrowser.io" /></a>
+  <a href="https://docs.anchorbrowser.io"><img src="https://img.shields.io/badge/Docs-anchorbrowser-1378D1?style=for-the-badge&labelColor=0B0C0E" alt="Docs" /></a>
+  <a href="https://app.anchorbrowser.io/api-keys"><img src="https://img.shields.io/badge/API_key-get_one-1378D1?style=for-the-badge&labelColor=0B0C0E" alt="Get an API key" /></a>
+  <a href="https://github.com/anchorbrowser/anchorbrowser-plugin/releases"><img src="https://img.shields.io/github/v/release/anchorbrowser/anchorbrowser-plugin?style=for-the-badge&label=release&labelColor=0B0C0E&color=E5DEC9" alt="Latest release" /></a>
+  <a href="https://github.com/anchorbrowser/anchorbrowser-plugin/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/anchorbrowser/anchorbrowser-plugin/validate.yml?branch=main&style=for-the-badge&label=validate&labelColor=0B0C0E" alt="Validate" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-E5DEC9?style=for-the-badge&labelColor=0B0C0E" alt="MIT" /></a>
 </p>
 
 ---
 
-This repo is a set of static marketplace manifests plus the skill that teaches each agent to drive the SDK. On **DeepSeek Harness** it is an installable bundle (`dsh plugin add`) that registers the same skill. On **Hermes** it is also a working [browser provider](https://hermes-agent.nousresearch.com/docs/developer-guide/browser-provider-plugin): it creates an Anchor cloud session and hands Hermes a CDP URL so `browser_*` tools work.
+## What you get
 
-No local server. No build step.
+- **A skill that knows Anchor.** A short guide your agent loads on demand. It reads the Anchor docs before it writes a request, then follows one reference file for the job: session configuration, a blocked run, logins, tasks, single-page extraction, the MCP tools or the SDKs.
+- **The right setup for the site.** The skill starts with the lightest session and moves up one step at a time (proxy, extra stealth, captcha solving, a residential IP, Mac hardware) only when a run shows the site needs it.
+- **No sessions left running.** Every path ends the browser sessions it opened, so a finished task stops billing.
 
-**Two Anchor plugins, two names.** This repo is the SDK plugin. On Claude Code, Cursor, Codex and Grok it installs as `anchorbrowser-sdk`. The plugin named `anchorbrowser` on those clients is the hosted MCP plugin from [anchor-mcp-plugin](https://github.com/anchorbrowser/anchor-mcp-plugin): OAuth sign-in, no API key, tools instead of SDK code. The two can be installed side by side. On Gemini CLI, DeepSeek Harness and Hermes this repo keeps the name `anchorbrowser`.
-
-## One-click install
-
-These open the desktop app and confirm before anything is installed.
-
-<p align="center">
-  <a href="https://cursor.com/link/prompt?text=%2Fadd-plugin%20anchorbrowser-sdk%40https%3A%2F%2Fgithub.com%2Fanchorbrowser%2Fanchorbrowser-plugin"><img src="https://img.shields.io/badge/Add_to_Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Add to Cursor" /></a>
-  <a href="https://cdn.jsdelivr.net/gh/anchorbrowser/anchorbrowser-plugin@main/docs/install-hermes.html"><img src="https://img.shields.io/badge/Install_in_Hermes-5B4BDB?style=for-the-badge" alt="Install in Hermes" /></a>
-</p>
-
-## Quick start
-
-**Claude Code** <img src="https://cdn.simpleicons.org/anthropic/D97757" width="16" height="16" alt="" />
-
-```text
-/plugin marketplace add anchorbrowser/anchorbrowser-plugin
-/plugin install anchorbrowser-sdk@anchorbrowser-sdk
-```
-
----
-
-**Cursor** <img src="https://cdn.simpleicons.org/cursor/000000" width="16" height="16" alt="" />
-
-[![Add to Cursor](https://img.shields.io/badge/Add_to_Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white)](https://cursor.com/link/prompt?text=%2Fadd-plugin%20anchorbrowser-sdk%40https%3A%2F%2Fgithub.com%2Fanchorbrowser%2Fanchorbrowser-plugin)
-
-```text
-/add-plugin anchorbrowser-sdk@https://github.com/anchorbrowser/anchorbrowser-plugin
-```
-
-Or add the marketplace by hand:
-
-```bash
-cursor-agent plugin marketplace add https://github.com/anchorbrowser/anchorbrowser-plugin
-```
-
----
-
-**Codex**
-
-```bash
-codex plugin marketplace add anchorbrowser/anchorbrowser-plugin
-codex plugin add anchorbrowser-sdk@anchorbrowser-sdk
-```
-
----
-
-**Grok** <img src="https://cdn.simpleicons.org/x/111111" width="16" height="16" alt="" />
-
-```bash
-grok plugin marketplace add anchorbrowser/anchorbrowser-plugin
-grok plugin install anchorbrowser-sdk --trust
-```
-
----
-
-**Gemini CLI** <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" width="16" height="16" alt="" />
-
-```bash
-gemini extensions install https://github.com/anchorbrowser/anchorbrowser-plugin --ref=main
-```
-
----
-
-**DeepSeek** <img src="https://cdn.simpleicons.org/deepseek/4D6BFE" width="16" height="16" alt="" />
-
-```bash
-dsh plugin --profile web add github:anchorbrowser/anchorbrowser-plugin
-```
-
----
-
-**Hermes** ⚡
-
-[![Install in Hermes](https://img.shields.io/badge/Install_in_Hermes-5B4BDB?style=for-the-badge)](https://cdn.jsdelivr.net/gh/anchorbrowser/anchorbrowser-plugin@main/docs/install-hermes.html)
-
-Or from the terminal:
-
-```bash
-hermes plugins install anchorbrowser/anchorbrowser-plugin --enable
-```
-
-Then set an API key and ask:
-
-> *Go to Hacker News and get the top 5 stories.*
+No local server. No build step. On Hermes the plugin also adds a browser provider, and the Docker Sandboxes kit registers Anchor's hosted MCP servers.
 
 ## Install
 
-### <img src="https://cdn.simpleicons.org/anthropic/D97757" width="20" height="20" alt="" /> Claude Code
+Pick your agent. Each card has the short form; the full steps are under [Install details](#install-details).
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3><img src="assets/logos/claude.svg" width="28" height="28" alt="">&nbsp; <a href="#claude-code">Claude Code</a></h3>
+<code>claude plugin marketplace add anchorbrowser/anchorbrowser-plugin</code><br><code>claude plugin install anchorbrowser-sdk@anchorbrowser-sdk</code>
+</td>
+<td width="50%" valign="top">
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/cursor-dark.svg"><img src="assets/logos/cursor.svg" width="28" height="28" alt=""></picture>&nbsp; <a href="#cursor">Cursor</a></h3>
+<code>/add-plugin anchorbrowser-sdk@https://github.com/anchorbrowser/anchorbrowser-plugin</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/codex-dark.svg"><img src="assets/logos/codex.svg" width="28" height="28" alt=""></picture>&nbsp; <a href="#codex">Codex</a></h3>
+<code>codex plugin marketplace add anchorbrowser/anchorbrowser-plugin</code><br><code>codex plugin add anchorbrowser-sdk@anchorbrowser-sdk</code>
+</td>
+<td width="50%" valign="top">
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/grok-dark.svg"><img src="assets/logos/grok.svg" width="28" height="28" alt=""></picture>&nbsp; <a href="#grok">Grok</a></h3>
+<code>grok plugin marketplace add anchorbrowser/anchorbrowser-plugin</code><br><code>grok plugin install anchorbrowser-sdk --trust</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><img src="assets/logos/gemini.svg" width="28" height="28" alt="">&nbsp; <a href="#gemini-cli">Gemini CLI</a></h3>
+<code>gemini extensions install https://github.com/anchorbrowser/anchorbrowser-plugin --ref=main</code>
+</td>
+<td width="50%" valign="top">
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/deepseek-dark.svg"><img src="assets/logos/deepseek.svg" width="28" height="28" alt=""></picture>&nbsp; <a href="#deepseek-harness">DeepSeek Harness</a></h3>
+<code>dsh plugin --profile web add github:anchorbrowser/anchorbrowser-plugin</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/hermes-dark.svg"><img src="assets/logos/hermes.svg" width="28" height="28" alt=""></picture>&nbsp; <a href="#hermes-agent">Hermes Agent</a></h3>
+<code>hermes plugins install anchorbrowser/anchorbrowser-plugin --enable</code>
+</td>
+<td width="50%" valign="top">
+<h3><img src="assets/logos/docker.svg" width="28" height="28" alt="">&nbsp; <a href="#docker-sandboxes">Docker Sandboxes</a></h3>
+<code>sbx secret set anchorbrowser</code><br><code>sbx run claude --kit ./sbx-kit/anchorbrowser</code>
+</td>
+</tr>
+</table>
+
+Then set your key and ask for something on the web:
+
+```bash
+export ANCHORBROWSER_API_KEY="your-api-key"
+```
+
+> Go to Hacker News and get the top 5 stories.
+
+> This store shows a bot check. Which session settings should I try, and why?
+
+> Take a screenshot of example.com and save it as a PDF too.
+
+**Two Anchor plugins, two names.** This repo is the SDK plugin. On Claude Code, Cursor, Codex and Grok it installs as `anchorbrowser-sdk`. The plugin named `anchorbrowser` on those clients is the hosted MCP plugin from [anchor-mcp-plugin](https://github.com/anchorbrowser/anchor-mcp-plugin): tools over OAuth, no API key. Install one of them, since both carry the same skill.
+
+## The skill
+
+`skills/anchorbrowser/SKILL.md` is a router. It sends the agent to one file under `references/`:
+
+| File | When the agent reads it |
+| :--- | :--- |
+| [`configuration.md`](skills/anchorbrowser/references/configuration.md) | Choosing session settings for a site |
+| [`blocked.md`](skills/anchorbrowser/references/blocked.md) | A run was blocked, challenged or came back empty |
+| [`logins.md`](skills/anchorbrowser/references/logins.md) | The site needs an account |
+| [`tasks.md`](skills/anchorbrowser/references/tasks.md) | A web goal in plain language, or a job that repeats |
+| [`extraction.md`](skills/anchorbrowser/references/extraction.md) | One page fetched, captured or printed |
+| [`mcp.md`](skills/anchorbrowser/references/mcp.md) | Calling Anchor through its MCP tools |
+| [`sdk.md`](skills/anchorbrowser/references/sdk.md) | Calling Anchor from TypeScript or Python |
+
+The files link to the [Anchor docs](https://docs.anchorbrowser.io) for request bodies, defaults and limits, so they stay correct when the product changes. The skill is maintained in [anchorbrowser/skills](https://github.com/anchorbrowser/skills) and copied here by a script that CI checks.
+
+## Install details
+
+<a id="claude-code"></a>
+
+<details>
+<summary><img src="assets/logos/claude.svg" width="18" height="18" alt="">&nbsp; <b>Claude Code</b></summary>
 
 Two steps: add this repo as a marketplace, then install the plugin.
 
@@ -167,9 +155,12 @@ The skill is `/anchorbrowser-sdk:anchorbrowser`.
 
 Set `ANCHORBROWSER_API_KEY` and ask Claude to drive a page.
 
----
+</details>
 
-### <img src="https://cdn.simpleicons.org/cursor/000000" width="20" height="20" alt="" /> Cursor
+<a id="cursor"></a>
+
+<details>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/cursor-dark.svg"><img src="assets/logos/cursor.svg" width="18" height="18" alt=""></picture>&nbsp; <b>Cursor</b></summary>
 
 [![Add to Cursor](https://img.shields.io/badge/Add_to_Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white)](https://cursor.com/link/prompt?text=%2Fadd-plugin%20anchorbrowser-sdk%40https%3A%2F%2Fgithub.com%2Fanchorbrowser%2Fanchorbrowser-plugin)
 
@@ -195,9 +186,12 @@ Then either:
 
 - Or run `cursor-agent`, type `/plugin`, open **Marketplace**, and install it there
 
----
+</details>
 
-### Codex
+<a id="codex"></a>
+
+<details>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/codex-dark.svg"><img src="assets/logos/codex.svg" width="18" height="18" alt=""></picture>&nbsp; <b>Codex</b></summary>
 
 ```bash
 codex plugin marketplace add anchorbrowser/anchorbrowser-plugin
@@ -208,9 +202,12 @@ Docs: [Build plugins](https://developers.openai.com/codex/plugins/build).
 
 Refresh later with `codex plugin marketplace upgrade`.
 
----
+</details>
 
-### <img src="https://cdn.simpleicons.org/x/111111" width="20" height="20" alt="" /> Grok
+<a id="grok"></a>
+
+<details>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/grok-dark.svg"><img src="assets/logos/grok.svg" width="18" height="18" alt=""></picture>&nbsp; <b>Grok</b></summary>
 
 ```bash
 grok plugin marketplace add anchorbrowser/anchorbrowser-plugin
@@ -223,9 +220,12 @@ Browse from the TUI with `/plugins` or `/marketplace`.
 
 Docs: [Skills, plugins, and marketplaces](https://docs.x.ai/build/features/skills-plugins-marketplaces).
 
----
+</details>
 
-### <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" width="20" height="20" alt="" /> Gemini CLI
+<a id="gemini-cli"></a>
+
+<details>
+<summary><img src="assets/logos/gemini.svg" width="18" height="18" alt="">&nbsp; <b>Gemini CLI</b></summary>
 
 ```bash
 gemini extensions install https://github.com/anchorbrowser/anchorbrowser-plugin --ref=main
@@ -239,9 +239,12 @@ Update later with `gemini extensions update`.
 
 Docs: [Gemini CLI extensions](https://google-gemini.github.io/gemini-cli/docs/extensions/).
 
----
+</details>
 
-### <img src="https://cdn.simpleicons.org/deepseek/4D6BFE" width="20" height="20" alt="" /> DeepSeek Harness
+<a id="deepseek-harness"></a>
+
+<details>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/deepseek-dark.svg"><img src="assets/logos/deepseek.svg" width="18" height="18" alt=""></picture>&nbsp; <b>DeepSeek Harness</b></summary>
 
 ```bash
 dsh plugin --profile web add github:anchorbrowser/anchorbrowser-plugin
@@ -259,9 +262,12 @@ npx -p @deepseek-ai/dsh dsh plugin --profile web add github:anchorbrowser/anchor
 
 Docs: [Package and install a plugin](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/publish).
 
----
+</details>
 
-### ⚡ Hermes Agent
+<a id="hermes-agent"></a>
+
+<details>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/hermes-dark.svg"><img src="assets/logos/hermes.svg" width="18" height="18" alt=""></picture>&nbsp; <b>Hermes Agent</b></summary>
 
 [![Install in Hermes](https://img.shields.io/badge/Install_in_Hermes-5B4BDB?style=for-the-badge)](https://cdn.jsdelivr.net/gh/anchorbrowser/anchorbrowser-plugin@main/docs/install-hermes.html)
 
@@ -296,7 +302,12 @@ hermes skills tap add anchorbrowser/anchorbrowser-plugin
 hermes skills install anchorbrowser/anchorbrowser-plugin/anchorbrowser
 ```
 
-### 🐳 Docker Sandboxes
+</details>
+
+<a id="docker-sandboxes"></a>
+
+<details>
+<summary><img src="assets/logos/docker.svg" width="18" height="18" alt="">&nbsp; <b>Docker Sandboxes</b></summary>
 
 If your agent runs in a [Docker Sandbox](https://docs.docker.com/ai/sandboxes/), add the kit in [`sbx-kit/anchorbrowser`](sbx-kit/anchorbrowser). It registers Anchor's three hosted MCP servers with Claude Code and Codex, bundles the skills, and keeps the API key on the host: the sandbox proxy adds it to requests, so the agent never sees it.
 
@@ -307,13 +318,7 @@ sbx run claude --kit ./sbx-kit/anchorbrowser
 
 Run `anchorbrowser-smoke` inside the sandbox to check the setup. The GitHub install form and the known limits are in the [kit README](sbx-kit/anchorbrowser/README.md).
 
-## Try it
-
-Once the plugin is installed, just ask:
-
-- *Go to Hacker News and get the top 5 stories.*
-- *Fill out the signup form on example.com.*
-- *Take a screenshot of the current page.*
+</details>
 
 ## API key
 
@@ -338,9 +343,9 @@ Install the `anchorbrowser` package from npm when using the TypeScript SDK.
 | `.grok-plugin/plugin.json` | Grok plugin |
 | `.hermes-plugin/plugin.json` | Hermes Agent plugin |
 | `hermes-mcp/` | Hermes Agent MCP package (Anchor's hosted MCP servers) |
-| `gemini-extension.json` | Gemini CLI extension (`GEMINI.md` context file) |
+| `gemini-extension.json` | Gemini CLI extension (loads the skill from `skills/`) |
 | `package.json` + `cordis.patch.yml` | DeepSeek Harness bundle (`dsh-anchorbrowser`) |
-| `sbx-kit/anchorbrowser/` | Docker Sandboxes kit (hosted MCP servers, skills, proxy-managed key) |
+| `sbx-kit/anchorbrowser/` | Docker Sandboxes kit (hosted MCP servers, the skill, proxy-managed key) |
 
 See [`docs/add-a-plugin.md`](docs/add-a-plugin.md) for the full repo layout and how to update the plugin.
 
@@ -348,13 +353,7 @@ See [`docs/add-a-plugin.md`](docs/add-a-plugin.md) for the full repo layout and 
 
 | | |
 | :--- | :--- |
-| 🌐 | [anchorbrowser.io](https://anchorbrowser.io) |
-| 📦 | [TypeScript SDK](https://github.com/anchorbrowser/AnchorBrowser-SDK-Typescript) |
-| 🛠️ | [Add or update the plugin](docs/add-a-plugin.md) |
-| <img src="https://cdn.simpleicons.org/anthropic/D97757" width="14" height="14" alt="" /> | [Claude Code plugins](https://code.claude.com/docs/en/discover-plugins) |
-| <img src="https://cdn.simpleicons.org/cursor/000000" width="14" height="14" alt="" /> | [Cursor plugins](https://cursor.com/docs/plugins) |
-| | [Codex plugins](https://developers.openai.com/codex/plugins) |
-| <img src="https://cdn.simpleicons.org/x/111111" width="14" height="14" alt="" /> | [Grok plugins](https://docs.x.ai/build/features/skills-plugins-marketplaces) |
-| <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" width="14" height="14" alt="" /> | [Gemini CLI extensions](https://google-gemini.github.io/gemini-cli/docs/extensions/) |
-| <img src="https://cdn.simpleicons.org/deepseek/4D6BFE" width="14" height="14" alt="" /> | [DeepSeek Harness plugins](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/publish) |
-| ⚡ | [Hermes plugins](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins) |
+| Anchor Browser | [anchorbrowser.io](https://anchorbrowser.io) · [docs](https://docs.anchorbrowser.io) · [API reference](https://docs.anchorbrowser.io/api-reference) |
+| SDKs | [TypeScript](https://github.com/anchorbrowser/AnchorBrowser-SDK-Typescript) · [Python](https://github.com/anchorbrowser/AnchorBrowser-SDK-Python) |
+| This repo | [Add or update the plugin](docs/add-a-plugin.md) · [Skill source](https://github.com/anchorbrowser/skills) |
+| Agent plugin docs | [Claude Code](https://code.claude.com/docs/en/discover-plugins) · [Cursor](https://cursor.com/docs/plugins) · [Codex](https://developers.openai.com/codex/plugins) · [Grok](https://docs.x.ai/build/features/skills-plugins-marketplaces) · [Gemini CLI](https://geminicli.com/docs/extensions/) · [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/publish) · [Hermes](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins) · [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) |
