@@ -1,6 +1,6 @@
 {
   "name": "dsh-anchorbrowser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Anchor Browser skill for DeepSeek Harness — cloud browser automation via the TypeScript SDK.",
   "type": "module",
   "main": "./dsh-plugin.js",

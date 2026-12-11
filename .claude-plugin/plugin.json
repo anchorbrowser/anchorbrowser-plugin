@@ -1,6 +1,6 @@
 {
   "name": "anchorbrowser-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Browser automation for AI agents: navigate, extract, screenshot, and interact with real web pages via the Anchor Browser TypeScript SDK.",
   "author": {
     "name": "Anchor Browser"
