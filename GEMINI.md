@@ -17,13 +17,13 @@ Read the one file that matches the job. Each is short and points at the docs pag
 
 | The job | Read |
 | --- | --- |
-| Which session settings for this site: proxy, stealth, captcha solving, Mac hardware, timeouts | [references/configuration.md](https://raw.githubusercontent.com/anchorbrowser/skills/e4c75c861fa7e225055ff1b891f808b11c90e9b8/anchorbrowser/references/configuration.md) |
-| A run was blocked, challenged, or came back empty | [references/blocked.md](https://raw.githubusercontent.com/anchorbrowser/skills/e4c75c861fa7e225055ff1b891f808b11c90e9b8/anchorbrowser/references/blocked.md) |
-| The site needs an account: identities, MFA, sign-in links | [references/logins.md](https://raw.githubusercontent.com/anchorbrowser/skills/e4c75c861fa7e225055ff1b891f808b11c90e9b8/anchorbrowser/references/logins.md) |
-| A web goal in plain language, structured output, saved tasks, verified site actions | [references/tasks.md](https://raw.githubusercontent.com/anchorbrowser/skills/e4c75c861fa7e225055ff1b891f808b11c90e9b8/anchorbrowser/references/tasks.md) |
-| One page fetched, captured or printed in a single call | [references/extraction.md](https://raw.githubusercontent.com/anchorbrowser/skills/e4c75c861fa7e225055ff1b891f808b11c90e9b8/anchorbrowser/references/extraction.md) |
-| Calling Anchor through its MCP tools | [references/mcp.md](https://raw.githubusercontent.com/anchorbrowser/skills/e4c75c861fa7e225055ff1b891f808b11c90e9b8/anchorbrowser/references/mcp.md) |
-| Calling Anchor from TypeScript or Python code | [references/sdk.md](https://raw.githubusercontent.com/anchorbrowser/skills/e4c75c861fa7e225055ff1b891f808b11c90e9b8/anchorbrowser/references/sdk.md) |
+| Which session settings for this site: proxy, stealth, captcha solving, Mac hardware, timeouts | [references/configuration.md](https://raw.githubusercontent.com/anchorbrowser/skills/980d2d790b54cd57cd1f1f01bc934513a317c29c/anchorbrowser/references/configuration.md) |
+| A run was blocked, challenged, or came back empty | [references/blocked.md](https://raw.githubusercontent.com/anchorbrowser/skills/980d2d790b54cd57cd1f1f01bc934513a317c29c/anchorbrowser/references/blocked.md) |
+| The site needs an account: identities, MFA, sign-in links | [references/logins.md](https://raw.githubusercontent.com/anchorbrowser/skills/980d2d790b54cd57cd1f1f01bc934513a317c29c/anchorbrowser/references/logins.md) |
+| A web goal in plain language, structured output, saved tasks, verified site actions | [references/tasks.md](https://raw.githubusercontent.com/anchorbrowser/skills/980d2d790b54cd57cd1f1f01bc934513a317c29c/anchorbrowser/references/tasks.md) |
+| One page fetched, captured or printed in a single call | [references/extraction.md](https://raw.githubusercontent.com/anchorbrowser/skills/980d2d790b54cd57cd1f1f01bc934513a317c29c/anchorbrowser/references/extraction.md) |
+| Calling Anchor through its MCP tools | [references/mcp.md](https://raw.githubusercontent.com/anchorbrowser/skills/980d2d790b54cd57cd1f1f01bc934513a317c29c/anchorbrowser/references/mcp.md) |
+| Calling Anchor from TypeScript or Python code | [references/sdk.md](https://raw.githubusercontent.com/anchorbrowser/skills/980d2d790b54cd57cd1f1f01bc934513a317c29c/anchorbrowser/references/sdk.md) |
 
 ## Rules that hold on every path
 
