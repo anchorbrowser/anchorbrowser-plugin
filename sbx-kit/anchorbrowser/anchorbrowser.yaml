@@ -6,7 +6,7 @@ description: Anchor cloud browsers for sandbox agents. Hosted MCP servers, REST 
 sourceUrl: https://github.com/anchorbrowser/anchorbrowser-plugin/tree/main/sbx-kit/anchorbrowser
 iconUrl: https://raw.githubusercontent.com/anchorbrowser/anchorbrowser-plugin/main/assets/logo.svg
 licenses: [MIT]
-version: "0.1.1"
+version: "0.2.0"
 
 provides: ["anchorbrowser"]
 
@@ -56,11 +56,6 @@ capabilities:
     optional: true
     config:
       path: /usr/share/anchorbrowser/skills/anchorbrowser
-
-  - type: com.docker.sandbox/agent-skill@1
-    optional: true
-    config:
-      path: /usr/share/anchorbrowser/skills/anchorbrowser-mcp
 
   - type: com.docker.sandbox/agent-context@1
     config:

@@ -6,6 +6,7 @@ import process from "node:process";
 import { computeExpectedGemini, GEMINI_PATH } from "./gemini-sync.mjs";
 import { getSourceVersion, replaceVersion, VERSION_TARGET_PATHS, SOURCE_VERSION_PATH } from "./version-sync.mjs";
 import { computeSbxKitChanges, SBX_KIT_DIR } from "./sbx-kit-sync.mjs";
+import { computeDerivedSkillChanges, computeSkillChanges, SKILL_LOCK_PATH } from "./skill-sync.mjs";
 
 const repoRoot = process.cwd();
 const errors = [];
@@ -360,9 +361,24 @@ async function main() {
 
   await validateGeminiSync();
   await validateVersionSync();
+  await validateDerivedSkillSync();
   await validateSbxKitSync();
 
   summarizeAndExit();
+}
+
+async function validateDerivedSkillSync() {
+  let changes;
+  try {
+    changes = [...(await computeSkillChanges(repoRoot)), ...(await computeDerivedSkillChanges(repoRoot))];
+  } catch (error) {
+    addError(`Could not check the skill against ${SKILL_LOCK_PATH}: ${error.message}`);
+    return;
+  }
+
+  for (const change of changes) {
+    addError(`${change.path} ${change.reason}. Run \`node scripts/sync-skill.mjs\` to fix.`);
+  }
 }
 
 async function validateSbxKitSync() {

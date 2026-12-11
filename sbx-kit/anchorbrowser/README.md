@@ -8,7 +8,7 @@ A mixin kit that gives the agent inside a [Docker Sandbox](https://docs.docker.c
 - Anchor's three hosted MCP servers, registered with Claude Code and Codex.
 - The Anchor API key as a proxy-managed credential. The real key never enters the sandbox.
 - Network access to the Anchor API and to the CDP endpoint, and nothing wider.
-- Two skills: the SDK skill from this repo and the guide for choosing an MCP tool.
+- One skill, `anchorbrowser`: a short guide that routes to reference files on configuration, blocked runs, logins, tasks, the MCP tools and the SDKs.
 - `anchorbrowser-smoke`, a check you run inside the sandbox.
 
 Tested with `sbx` 0.55.0 on the `claude`, `codex` and `shell` workloads.
@@ -112,7 +112,7 @@ sbx run claude --kit ./sbx-kit/anchorbrowser --kit-arg mcp=none
 
 ## Maintaining the kit
 
-`skills/anchorbrowser.md` and `skills/anchorbrowser-mcp.md` are copies of the two skills in this repo, and the descriptor's `version` follows `plugin.json`. A kit's build context is its own directory, so it cannot read them from the repo root. After editing a skill or bumping the version, run:
+`skills/anchorbrowser.md` and `skills/references/` are a copy of the skill in this repo's `skills/anchorbrowser/`, and the descriptor's `version` follows `plugin.json`. A kit's build context is its own directory, so it cannot read them from the repo root. After the skill changes or the version is bumped, run:
 
 ```console
 node scripts/sync-sbx-kit.mjs
