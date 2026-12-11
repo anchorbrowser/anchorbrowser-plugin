@@ -78,10 +78,10 @@ if ! command -v jq >/dev/null 2>&1 && ! command -v python3 >/dev/null 2>&1; then
 fi
 
 SKILLS=/usr/share/anchorbrowser/skills
-if [ -r "$SKILLS/anchorbrowser/SKILL.md" ] && [ -r "$SKILLS/anchorbrowser-mcp/SKILL.md" ]; then
-  ok "skills are readable under $SKILLS"
+if [ -r "$SKILLS/anchorbrowser/SKILL.md" ] && [ -r "$SKILLS/anchorbrowser/references/configuration.md" ]; then
+  ok "the skill and its references are readable under $SKILLS"
 else
-  bad "skills are missing or unreadable under $SKILLS"
+  bad "the skill or its references are missing or unreadable under $SKILLS"
 fi
 
 if [ -n "$KEY" ]; then

@@ -1,21 +1,13 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { normalizeNewlines } from "./gemini-sync.mjs";
+import { diffTree, readLocalSkill, SKILL_DIR, SKILL_FILE } from "./skill-sync.mjs";
 import { getSourceVersion, SOURCE_VERSION_PATH } from "./version-sync.mjs";
 
 export const SBX_KIT_DIR = path.join("sbx-kit", "anchorbrowser");
 export const SBX_KIT_DESCRIPTOR_PATH = path.join(SBX_KIT_DIR, "anchorbrowser.yaml");
-
-export const SBX_KIT_SKILL_COPIES = [
-  {
-    source: path.join("skills", "anchorbrowser", "SKILL.md"),
-    target: path.join(SBX_KIT_DIR, "skills", "anchorbrowser.md"),
-  },
-  {
-    source: path.join("hermes-mcp", "skills", "anchorbrowser-mcp", "SKILL.md"),
-    target: path.join(SBX_KIT_DIR, "skills", "anchorbrowser-mcp.md"),
-  },
-];
+export const SBX_KIT_SKILLS_DIR = path.join(SBX_KIT_DIR, "skills");
+export const SBX_KIT_SKILL_FILE = "anchorbrowser.md";
 
 const descriptorVersionPattern = /^version:[ \t]*"([^"]*)"[ \t]*$/m;
 
@@ -34,18 +26,12 @@ async function readNormalized(filePath) {
 }
 
 export async function computeSbxKitChanges(repoRoot) {
-  const changes = [];
-
-  for (const { source, target } of SBX_KIT_SKILL_COPIES) {
-    const expected = await readNormalized(path.join(repoRoot, source));
-    if (expected === null) {
-      throw new Error(`${source} is missing`);
-    }
-    const actual = await readNormalized(path.join(repoRoot, target));
-    if (actual !== expected) {
-      changes.push({ path: target, content: expected, reason: `is out of sync with ${source}` });
-    }
+  const local = await readLocalSkill(repoRoot);
+  const expected = new Map();
+  for (const [relative, content] of local) {
+    expected.set(relative === SKILL_FILE ? SBX_KIT_SKILL_FILE : relative, content);
   }
+  const changes = await diffTree(repoRoot, SBX_KIT_SKILLS_DIR, expected, SKILL_DIR);
 
   const sourceVersion = await getSourceVersion(repoRoot);
   const descriptor = await readNormalized(path.join(repoRoot, SBX_KIT_DESCRIPTOR_PATH));
